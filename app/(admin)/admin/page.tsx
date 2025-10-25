@@ -1,13 +1,12 @@
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+import { requireAuth } from "@/lib/auth-utils";
 
 const MainPage = async () => {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const { user } = await requireAuth();
+
   return (
     <div>
-      <p>{session?.user.name}</p>
+      <p>hello</p>
+      <p>{user.name}</p>
     </div>
   );
 };

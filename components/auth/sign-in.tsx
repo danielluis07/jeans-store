@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -23,6 +24,8 @@ import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getErrorMessage } from "@/lib/auth-client";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 type FormData = z.infer<typeof signInSchema>;
 
@@ -49,12 +52,12 @@ export const SignIn = () => {
           onRequest: () => {
             setLoading(true);
           },
-          onSuccess: async (ctx) => {
-            console.log("Sign-in success:", ctx);
-            router.push("/profile");
+          onSuccess: async () => {
+            setLoading(false);
+            router.push("/");
           },
           onError: (ctx) => {
-            console.error("Sign-up error:", ctx.error);
+            console.error("Sign-in error:", ctx.error);
             toast.error(getErrorMessage(ctx.error.code, "ptBr"));
             setLoading(false);
           },
@@ -85,11 +88,13 @@ export const SignIn = () => {
                   field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel>Email</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
                     <Input
                       id={field.name}
                       type="email"
                       name={field.name}
+                      autoComplete="email"
+                      disabled={loading}
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -111,11 +116,13 @@ export const SignIn = () => {
                   field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel>Senha</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Senha</FieldLabel>
                     <Input
                       id={field.name}
                       name={field.name}
                       type="password"
+                      disabled={loading}
+                      autoComplete="current-password"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
@@ -130,7 +137,16 @@ export const SignIn = () => {
                 );
               }}
             />
-            <Button disabled={loading}>Entrar</Button>
+            <Field>
+              <Button disabled={loading}>Entrar</Button>
+              <FieldDescription
+                className={cn(
+                  "text-center",
+                  loading && "pointer-events-none opacity-60"
+                )}>
+                Não tem uma conta? <Link href="/auth/sign-up">Registrar</Link>
+              </FieldDescription>
+            </Field>
           </FieldGroup>
         </form>
       </CardContent>

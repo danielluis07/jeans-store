@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -23,6 +24,8 @@ import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getErrorMessage } from "@/lib/auth-client";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 type FormData = z.infer<typeof signUpSchema>;
 
@@ -46,7 +49,7 @@ export const SignUp = () => {
         {
           email: value.email,
           password: value.password,
-          role: "admin",
+          role: "customer",
           name: value.name,
         },
         {
@@ -54,6 +57,7 @@ export const SignUp = () => {
             setLoading(true);
           },
           onSuccess: async () => {
+            setLoading(false);
             router.push(`/admin`);
           },
           onError: (ctx) => {
@@ -89,7 +93,7 @@ export const SignUp = () => {
 
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel>Nome</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -98,6 +102,7 @@ export const SignUp = () => {
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       placeholder="Seu nome completo"
+                      disabled={loading}
                       required
                     />
                     {isInvalid && (
@@ -114,13 +119,15 @@ export const SignUp = () => {
                   field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel>Email</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
                     <Input
                       id={field.name}
                       type="email"
                       name={field.name}
                       value={field.state.value}
                       onBlur={field.handleBlur}
+                      disabled={loading}
+                      autoComplete="email"
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                       placeholder="Seu email"
@@ -140,7 +147,7 @@ export const SignUp = () => {
                   field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel>Senha</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Senha</FieldLabel>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -149,6 +156,7 @@ export const SignUp = () => {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
+                      disabled={loading}
                       placeholder="Sua senha"
                       required
                     />
@@ -166,7 +174,7 @@ export const SignUp = () => {
                   field.state.meta.isTouched && !field.state.meta.isValid;
                 return (
                   <Field data-invalid={isInvalid}>
-                    <FieldLabel>Repita a Senha</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Repita a Senha</FieldLabel>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -175,6 +183,7 @@ export const SignUp = () => {
                       onBlur={field.handleBlur}
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
+                      disabled={loading}
                       placeholder="Repita sua senha"
                       required
                     />
@@ -185,7 +194,16 @@ export const SignUp = () => {
                 );
               }}
             />
-            <Button disabled={loading}>Registrar</Button>
+            <Field>
+              <Button disabled={loading}>Registrar</Button>
+              <FieldDescription
+                className={cn(
+                  "text-center",
+                  loading && "pointer-events-none opacity-60"
+                )}>
+                Já tem uma conta? <Link href="/auth/sign-in">Entrar</Link>
+              </FieldDescription>
+            </Field>
           </FieldGroup>
         </form>
       </CardContent>

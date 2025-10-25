@@ -1,6 +1,7 @@
 import { getCookieCache } from "better-auth/cookies";
 import { NextRequest, NextResponse } from "next/server";
 
+// Note: The middleware file convention is deprecated and has been renamed to proxy
 export async function proxy(request: NextRequest) {
   const session = await getCookieCache(request);
 
@@ -12,19 +13,12 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.pathname.startsWith("/admin") &&
     session.user.role !== "admin"
   ) {
-    return NextResponse.redirect(new URL("/profile", request.url));
-  }
-
-  if (
-    request.nextUrl.pathname.startsWith("/profile") &&
-    session.user.role === "admin"
-  ) {
-    return NextResponse.redirect(new URL("/admin", request.url));
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin", "/profile"],
+  matcher: ["/admin/:path*", "/profile/:path*"],
 };
