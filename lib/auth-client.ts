@@ -20,12 +20,20 @@ type ErrorTypes = Partial<
 
 const errorCodes = {
   USER_ALREADY_EXISTS: {
-    en: "User already registered",
-    ptBr: "Usuário já registrado",
+    en: "User already exists",
+    ptBr: "Usuário já existe",
+  },
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: {
+    en: "User already registered, use another email",
+    ptBr: "Usuário já registrado, use outro email",
+  },
+  USER_ALREADY_HAS_PASSWORD: {
+    en: "User already has a password",
+    ptBr: "Usuário já possui uma senha",
   },
   USER_NOT_FOUND: {
-    en: "Invalid email",
-    ptBr: "Email inválido",
+    en: "User not found",
+    ptBr: "Usuário não encontrado",
   },
   INVALID_EMAIL_OR_PASSWORD: {
     en: "Invalid email or password",
@@ -52,8 +60,8 @@ const errorCodes = {
     ptBr: "Email de usuário não encontrado",
   },
   CREDENTIAL_ACCOUNT_NOT_FOUND: {
-    en: "Account not found",
-    ptBr: "Conta não encontrada",
+    en: "Credential account not found",
+    ptBr: "Conta de credencial não encontrada",
   },
   SOCIAL_ACCOUNT_ALREADY_LINKED: {
     en: "Social account already linked",
@@ -68,7 +76,7 @@ const errorCodes = {
     ptBr: "Provedor não encontrado",
   },
   EMAIL_CAN_NOT_BE_UPDATED: {
-    en: "Email can not be updated",
+    en: "Email cannot be updated",
     ptBr: "Email não pode ser atualizado",
   },
   EMAIL_NOT_VERIFIED: {
